@@ -29,6 +29,8 @@ export default function Admin() {
   }
 
   useEffect(() => {
+    if (!supabase) return;
+
     supabase.auth.getSession().then(({ data }) => {
       setUser(data.session?.user || null);
       if (data.session) load();
@@ -85,7 +87,9 @@ export default function Admin() {
       <div className="mx-auto max-w-5xl px-4 py-8 md:px-6">
         {message && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-red-700">{message}</p>}
 
-        {!user ? (
+        {!supabase ? (
+          <p className={card}>Owner login is unavailable until Supabase is configured.</p>
+        ) : !user ? (
           <form onSubmit={login} className={`${card} mx-auto max-w-md space-y-4 shadow-xl`}>
             <input name="email" type="email" required autoComplete="username" placeholder="Email" className={box} />
             <input name="password" type="password" required autoComplete="current-password" placeholder="Password" className={box} />
