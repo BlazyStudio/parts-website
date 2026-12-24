@@ -27,13 +27,12 @@ export default function RootLayout({ children }) {
             <Link href="/">
               <img src="/logo.png" alt={shop.name} className="h-auto w-40 md:w-56" />
             </Link>
-            <nav className="flex items-center gap-4 text-sm font-semibold text-navy md:gap-8">
+            <nav className="flex items-center gap-3 text-sm font-semibold text-navy md:gap-8">
               <Link href="/" className="hidden md:block">Home</Link>
-              <Link href="/#products">Products</Link>
+              <Link href="/products">Products</Link>
+              <Link href="/about">About</Link>
               <Link href="/contact">Contact</Link>
-              <Link href="/enquiry" className="hidden rounded-full bg-navy px-5 py-2.5 text-white md:block">
-                Send Enquiry
-              </Link>
+              <Link href="/enquiry" className="hidden rounded-full bg-navy px-5 py-2.5 text-white md:block">Send Enquiry</Link>
             </nav>
           </div>
         </header>
@@ -47,7 +46,7 @@ export default function RootLayout({ children }) {
               <p className="mt-2 text-sm text-slate-300">Bearings, fasteners, pipes and oil seals</p>
             </div>
             <div className="flex flex-col gap-3 text-sm font-semibold">
-              <Link href="/#products">Products</Link>
+              <Link href="/products">Products</Link>
               <Link href="/enquiry">Send Enquiry</Link>
               <Link href="/contact">Contact</Link>
               <a href={`tel:+${shop.phone}`} className="text-gold">{phoneText}</a>
