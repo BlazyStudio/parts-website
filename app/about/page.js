@@ -13,7 +13,7 @@ export default function About() {
     <main className="mx-auto max-w-3xl px-6 py-12 md:py-20">
       <h1 className="text-4xl font-light text-navy md:text-6xl">About Dwarkesh Enterprise</h1>
       <p className="mt-6 text-lg text-slate-600">
-        We supply industrial parts, pipes and oil seals. Tell us what you need and we will get back to you.
+        At Dwarkesh Enterprise, we believe good business is built on trust. We supply bearings, motion and power transmission parts, fasteners, pipes and oil seals for your work. Whether you need one part or a larger quantity, we listen carefully, guide you sincerely and keep our dealings clear and fair. For us, every order is the start of a lasting relationship. Tell us what you need, and we will be happy to help.
       </p>
       <h2 className="mt-12 text-2xl font-extrabold text-navy">Common questions</h2>
       <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">

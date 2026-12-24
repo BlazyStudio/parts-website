@@ -14,6 +14,8 @@ export default function Enquiry() {
 
   async function send(e) {
     e.preventDefault();
+    if (!supabase) return;
+
     setStatus("Sending...");
     const form = Object.fromEntries(new FormData(e.target));
 
@@ -35,34 +37,44 @@ export default function Enquiry() {
         <div className="mx-auto max-w-xl">
           <h1 className="text-3xl font-extrabold tracking-tight md:text-5xl">Send an enquiry</h1>
           <p className="mt-3 text-slate-300">
-            Fill in the details. They are saved, then WhatsApp opens so you can send us the message.
+            {supabase
+              ? "Fill in the details. They are saved, then WhatsApp opens so you can send us the message."
+              : "Online enquiry submissions are unavailable. You can contact us directly on WhatsApp."}
           </p>
         </div>
       </section>
 
       <div className="flow-root bg-slate-50 px-4 pb-16">
-        <form onSubmit={send} className="relative mx-auto -mt-14 max-w-xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl md:p-8">
-          <label className={label}>
-            Your name
-            <input name="customer_name" required autoComplete="name" className={box} />
-          </label>
-          <label className={label}>
-            Your phone number
-            <input name="phone" type="tel" required autoComplete="tel" pattern="[0-9+ ]{10,15}" title="Enter 10 to 15 digits" className={box} />
-          </label>
-          <label className={label}>
-            Part name, number or size
-            <input name="part" required placeholder="e.g. Bearing 6204" className={box} />
-          </label>
-          <label className={label}>
-            Quantity
-            <input name="quantity" type="number" inputMode="numeric" min="1" required className={box} />
-          </label>
-          <button disabled={sending} className="w-full rounded-full bg-navy p-4 font-bold text-white disabled:opacity-60">
-            {sending ? "Sending..." : "Send Enquiry"}
-          </button>
-          <p role="status" className="text-center text-sm text-slate-600">{status}</p>
-        </form>
+        {supabase ? (
+          <form onSubmit={send} className="relative mx-auto -mt-14 max-w-xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl md:p-8">
+            <label className={label}>
+              Your name
+              <input name="customer_name" required autoComplete="name" className={box} />
+            </label>
+            <label className={label}>
+              Your phone number
+              <input name="phone" type="tel" required autoComplete="tel" pattern="[0-9+ ]{10,15}" title="Enter 10 to 15 digits" className={box} />
+            </label>
+            <label className={label}>
+              Part name, number or size
+              <input name="part" required placeholder="e.g. Bearing 6204" className={box} />
+            </label>
+            <label className={label}>
+              Quantity
+              <input name="quantity" type="number" inputMode="numeric" min="1" required className={box} />
+            </label>
+            <button disabled={sending} className="w-full rounded-full bg-navy p-4 font-bold text-white disabled:opacity-60">
+              {sending ? "Sending..." : "Send Enquiry"}
+            </button>
+            <p role="status" className="text-center text-sm text-slate-600">{status}</p>
+          </form>
+        ) : (
+          <div className="relative mx-auto -mt-14 max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-xl md:p-8">
+            <a href={`https://wa.me/${shop.phone}`} className="block rounded-full bg-navy p-4 text-center font-bold text-white">
+              Contact us on WhatsApp
+            </a>
+          </div>
+        )}
       </div>
     </main>
   );

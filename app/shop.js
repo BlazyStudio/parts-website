@@ -1,4 +1,4 @@
 export const shop = {
   name: "Dwarkesh Enterprise",
-  phone: "919687640082",
+  phone: "919924743095",
 };
